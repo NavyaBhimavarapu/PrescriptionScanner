@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h1>Scan Result</h1>
+
+    <div class="grid">
+      <div>
+        <h2>Uploaded Image</h2>
+        <img src="{{ url_for('uploaded_file', filename=image_filename) }}" alt="Uploaded image" class="preview">
+      </div>
+      <div>
+        <h2>Patient-Friendly Explanation ({{ target_lang|upper }})</h2>
+        <p class="simplified">{{ translated }}</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="grid grid-2">
+      <div>
+        <h3>Raw OCR Text</h3>
+        <pre class="code-block">{{ raw_text }}</pre>
+      </div>
+      <div>
+        <h3>Extracted Medical Information</h3>
+        <ul class="info-list">
+          <li><strong>Drug names:</strong> {{ info.drug_names }}</li>
+          <li><strong>Dosage:</strong> {{ info.dosage or 'Not detected' }}</li>
+          <li><strong>Frequency:</strong> {{ info.frequency or 'Not detected' }}</li>
+          <li><strong>Route:</strong> {{ info.route or 'Not detected' }}</li>
+          <li><strong>Warnings:</strong> {{ info.warnings or 'None detected' }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="details">
+      <summary>OCR Bounding Boxes &amp; Confidence (for debugging)</summary>
+      <pre class="code-block">{{ ocr_details | tojson(indent=2) }}</pre>
+    </details>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Scan another image</a>
+  </section>
+{% endblock %}

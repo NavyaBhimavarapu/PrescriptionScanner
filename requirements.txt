@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+easyocr
+Pillow
+opencv-python
+numpy
+googletrans==4.0.0rc1

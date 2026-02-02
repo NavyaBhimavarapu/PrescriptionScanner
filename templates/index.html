@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+  <section class="card">
+    <h1>Upload Prescription or Medicine Image</h1>
+    <p class="subtitle">
+      Scan printed labels and handwritten prescriptions. The system will extract the text, simplify it,
+      and optionally translate for the patient.
+    </p>
+
+    <form action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data" class="form">
+      <label for="image">Select image (PNG / JPG / JPEG):</label>
+      <input type="file" name="image" id="image" accept="image/*" required>
+
+      <label for="language">Output language (translation):</label>
+      <select name="language" id="language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="te">Telugu</option>
+        <option value="ta">Tamil</option>
+        <option value="kn">Kannada</option>
+        <option value="ml">Malayalam</option>
+        <option value="mr">Marathi</option>
+      </select>
+
+      <button type="submit">Scan &amp; Simplify</button>
+    </form>
+
+    <div class="info-box">
+      <h2>How it works</h2>
+      <ol>
+        <li>Upload a photo of a prescription or medicine strip.</li>
+        <li>AI-based OCR reads printed and handwritten text.</li>
+        <li>NLP engine extracts dosage, frequency, route, and warnings.</li>
+        <li>System generates patient-friendly instructions and translation.</li>
+      </ol>
+    </div>
+  </section>
+{% endblock %}
